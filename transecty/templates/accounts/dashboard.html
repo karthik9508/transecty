@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Expense Manager{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="auth-card p-4 mb-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h1 class="fw-bold text-dark mb-2">
+                            <i class="fas fa-tachometer-alt me-3 text-primary"></i>
+                            Welcome, {{ user.first_name|default:user.username }}!
+                        </h1>
+                        <p class="text-muted lead">Ready to manage your expenses?</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="badge bg-primary fs-6 p-2">
+                            <i class="fas fa-calendar me-2"></i>
+                            {% now "F d, Y" %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Row -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="auth-card p-4 text-center h-100">
+                <div class="text-primary mb-2">
+                    <i class="fas fa-wallet fa-2x"></i>
+                </div>
+                <h5 class="fw-bold text-dark">Total Balance</h5>
+                <h3 class="text-success">$0.00</h3>
+                <small class="text-muted">Coming soon</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="auth-card p-4 text-center h-100">
+                <div class="text-danger mb-2">
+                    <i class="fas fa-arrow-down fa-2x"></i>
+                </div>
+                <h5 class="fw-bold text-dark">This Month</h5>
+                <h3 class="text-danger">$0.00</h3>
+                <small class="text-muted">Total expenses</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="auth-card p-4 text-center h-100">
+                <div class="text-success mb-2">
+                    <i class="fas fa-arrow-up fa-2x"></i>
+                </div>
+                <h5 class="fw-bold text-dark">This Month</h5>
+                <h3 class="text-success">$0.00</h3>
+                <small class="text-muted">Total income</small>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="auth-card p-4 text-center h-100">
+                <div class="text-info mb-2">
+                    <i class="fas fa-chart-pie fa-2x"></i>
+                </div>
+                <h5 class="fw-bold text-dark">Categories</h5>
+                <h3 class="text-info">0</h3>
+                <small class="text-muted">Active categories</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Row -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="auth-card p-4">
+                <h4 class="fw-bold text-dark mb-3">
+                    <i class="fas fa-bolt me-2 text-warning"></i>
+                    Quick Actions
+                </h4>
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <button class="btn btn-outline-success w-100" disabled>
+                            <i class="fas fa-plus me-2"></i>Add Income
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <button class="btn btn-outline-danger w-100" disabled>
+                            <i class="fas fa-minus me-2"></i>Add Expense
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <button class="btn btn-outline-info w-100" disabled>
+                            <i class="fas fa-tags me-2"></i>Manage Categories
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <button class="btn btn-outline-primary w-100" disabled>
+                            <i class="fas fa-chart-bar me-2"></i>View Reports
+                        </button>
+                    </div>
+                </div>
+                <small class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    These features will be available once you set up your expense management system.
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row">
+        <div class="col-12">
+            <div class="auth-card p-4">
+                <h4 class="fw-bold text-dark mb-3">
+                    <i class="fas fa-history me-2 text-secondary"></i>
+                    Recent Activity
+                </h4>
+                <div class="text-center py-5">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No recent activity</h5>
+                    <p class="text-muted">Start adding transactions to see your activity here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
